@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra đọc hiểu tiếng Anh lớp 8</title>
+<style>
+:root{
+  --ink:#1a2740; --soft:#5a6780; --line:#d5dce8; --bg:#eef2f8; --card:#fff;
+  --navy:#1d3f78; --navy-d:#152f5b; --sky:#dbe6f6;
+  --ok:#17693f; --ok-bg:#e4f4ea; --bad:#b3261e; --bad-bg:#fdebe9; --hl:#ffe58a;
+  --read:Georgia,Cambria,"Times New Roman",serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:17px/1.55 var(--ui);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.btn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:9px 16px;font-weight:600;min-height:44px}
+.btn:hover{background:var(--sky)}
+.btn.main{background:var(--navy);color:#fff}.btn.main:hover{background:var(--navy-d)}
+.btn.on{background:var(--sky)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* trang chọn đề */
+.home{max-width:1080px;margin:0 auto;padding:44px 20px 60px}
+.home h1{font:700 clamp(30px,5vw,44px)/1.15 var(--read);text-wrap:balance}
+.home .lead{margin:12px 0 30px;color:var(--soft);font-size:18px;max-width:60ch}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.test{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.test header{background:var(--navy);color:#fff;padding:18px 20px}
+.test h2{font:700 24px/1.25 var(--read)}
+.test header p{opacity:.88;margin-top:2px}
+.test .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.test ul{margin:0;padding-left:20px;color:var(--soft);font-size:16px}
+.facts{font-weight:600}
+.state{padding:10px 12px;border-radius:8px;background:var(--bg);font-size:16px}
+.state.done{background:var(--ok-bg)}.state.doing{background:#fff4d6}
+.test .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.who{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:460px;display:grid;gap:16px}
+.who label{display:grid;gap:5px;font-weight:600}
+.who input{border:1.5px solid #8b98b0;border-radius:6px;padding:10px 12px;min-height:46px;font-weight:400;width:100%}
+.who .err{color:var(--bad);font-weight:600}
+.mebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-10px 0 24px}
+.mebar span{overflow-wrap:anywhere}
+.warn{margin-top:22px;padding:12px 14px;border-radius:8px;background:#fff4d6}
+
+/* trang làm bài */
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.top b{font:700 19px/1.2 var(--read)}
+.top .sp{flex:1}
+.top .btn{border-color:#fff;padding:6px 14px;white-space:nowrap}.top b{white-space:nowrap}
+.top .back{background:transparent;color:#fff}.top .back:hover{background:var(--navy-d)}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;white-space:nowrap}
+.clock.low{background:#fff;color:var(--bad);border-radius:6px;padding:2px 8px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 16px;border-bottom:3px solid transparent;white-space:nowrap;color:var(--soft);font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--navy)}
+.tabs small{font-weight:500;margin-left:6px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
+.pane{overflow-y:auto;min-height:0;overscroll-behavior:contain;position:relative}
+#read{background:#fff;border-right:1px solid var(--line);padding:26px clamp(18px,3vw,44px) 60px}
+#ask{padding:22px clamp(16px,2.4vw,34px) 60px;container-type:inline-size}
+.swap{display:none}
+.note{color:var(--soft);font-size:15px}
+#read h2{font:700 26px/1.25 var(--read);margin:6px 0 16px;text-wrap:balance}
+#read .para{font:19px/1.7 var(--read);margin:0 0 16px;padding-left:32px;position:relative;max-width:68ch}
+#read .para>b:first-child{position:absolute;left:0;font-family:var(--ui);font-size:17px;color:var(--navy)}
+.hl{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:2px}
+#toq{position:sticky;bottom:0;margin-top:10px;box-shadow:0 2px 10px #1a274033}
+
+.group{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.group>h3{font-size:19px;color:var(--navy)}
+.ins{margin:6px 0 16px;font-size:16px}
+.ins p+p{margin-top:2px}
+.box{border:1.5px solid var(--ink);border-radius:4px;padding:12px 16px;margin:0 0 16px;font-size:16.5px}
+.box h4{margin:0 0 6px;text-align:center;font-size:16.5px}
+.box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
+.box dt{font-weight:700}.box dd{margin:0}
+.box.words dl{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.box.words dl>div{display:flex;gap:8px}
+.eg{margin:0 0 10px;font-size:16.5px;color:var(--soft)}
+.q{border:0;margin:0;padding:12px 0;min-width:0}
+.q+.q,.q+.fb+.q{border-top:1px solid var(--line)}
+.q .t{display:flex;gap:10px;align-items:baseline;font-size:17.5px;padding:0;float:left;width:100%}
+.q .t+*{clear:both}
+.num{font-weight:700;color:var(--navy);min-width:26px;flex:none}
+.opts{display:flex;flex-direction:column;gap:6px;padding:10px 0 0 36px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--navy)}
+.opt:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.opt input{accent-color:var(--navy);width:18px;height:18px;margin:0;flex:none}
+.opt b{min-width:14px}
+.opt.right{border-color:var(--ok)!important;background:var(--ok-bg)!important}
+.opt.wrong{border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.fixed .opt{cursor:default}
+select{border:1.5px solid #8b98b0;border-radius:6px;background:#fff;padding:7px 8px;min-height:42px;max-width:100%}
+.q>.pick{display:block;margin:8px 0 0 36px;width:calc(100% - 36px)}
+.blank{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;margin:3px 2px;max-width:100%}
+.blank>b{color:var(--navy);font-size:15px}
+.blank input,.q>input{border:1.5px solid #8b98b0;border-radius:6px;padding:6px 9px;min-height:40px;width:190px;max-width:100%;background:#fff;font-size:17px;min-width:0}
+.q>input{display:block;margin:8px 0 0 36px;width:min(340px,calc(100% - 36px))}
+.right:is(input,select){border-color:var(--ok)!important;background:var(--ok-bg)!important;color:var(--ink);opacity:1}
+.wrong:is(input,select){border-color:var(--bad)!important;background:var(--bad-bg)!important;color:var(--ink);opacity:1}
+.tpl{line-height:2.1;font-size:17.5px;margin-bottom:6px}
+.tpl h4{margin:0 0 8px;font-size:18px;line-height:1.4;text-align:center}
+.tpl ul{margin:0;padding-left:22px}.tpl li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.9}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--sky)}
+td:first-child{font-weight:600}
+td .blank input{width:128px}
+.step{border:1.5px solid var(--navy);border-radius:8px;padding:10px 14px;background:#fff;line-height:1.9}
+.arr{text-align:center;color:var(--navy);font-size:22px;line-height:1.5;font-weight:700}
+.dia{display:grid;grid-template-columns:minmax(0,1fr)}
+.dia .step.first{background:var(--sky)}
+.dia .up::after{content:"↺ quay lại ô 1";font-size:16px}
+.dia .d3::after,.dia .d1::after,.dia .d2::after,.dia .d4::after,.dia .d5::after{content:"↓"}
+.dia .blank input{width:130px}
+@container (min-width:560px){
+  .dia{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch}
+  .dia .arr{align-self:center}
+  .dia .s1{grid-area:1/1}.dia .d1{grid-area:1/2}.dia .s2{grid-area:1/3}.dia .d2{grid-area:1/4}.dia .s3{grid-area:1/5}
+  .dia .d3{grid-area:2/5}.dia .up{grid-area:2/1}
+  .dia .s6{grid-area:3/1}.dia .d5{grid-area:3/2}.dia .s5{grid-area:3/3}.dia .d4{grid-area:3/4}.dia .s4{grid-area:3/5}
+  .dia .d1::after,.dia .d2::after{content:"→"}.dia .d4::after,.dia .d5::after{content:"←"}
+  .dia .up::after{content:"↑";font-size:22px}
+  .dia .step{font-size:16px;padding:10px}
+  .dia .blank input{width:104px}
+}
+.dia .blank input{max-width:100%}
+
+/* phần chữa bài */
+.fb{border-left:5px solid var(--bad);background:var(--bad-bg);border-radius:0 8px 8px 0;padding:11px 14px;margin:8px 0 12px;font-size:16.5px;clear:both}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb .v{font-weight:700;color:var(--bad)}.fb.ok .v{color:var(--ok)}
+.fb p{margin:3px 0}
+.fb q{font-family:var(--read);quotes:"“" "”"}
+.fb .see{border:0;background:none;color:var(--navy);text-decoration:underline;padding:6px 0;font-weight:600}
+.onlybad .isok{display:none!important}
+.rev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.none{display:none;background:var(--ok-bg);border-radius:8px;padding:14px}
+.onlybad .none{display:block}
+
+.nav{background:#fff;border-top:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
+.nav button{border:1.5px solid #9aa7bd;background:#fff;border-radius:6px;min-width:40px;height:40px;padding:0 4px;font-weight:600;flex:none}
+.nav button.has,.grid button.has{background:var(--navy);border-color:var(--navy);color:#fff}
+.nav button.ok,.grid button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.nav button.no,.grid button.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+/* kết quả */
+.res{max-width:900px;margin:0 auto;padding:34px 20px 60px}
+.res h1{font:700 32px/1.2 var(--read)}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.big strong{font:700 68px/1 var(--read);color:var(--navy)}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:19px;margin-bottom:10px;color:var(--navy)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:10px 0}
+.bar i{grid-column:1/-1;height:9px;background:var(--bg);border-radius:5px;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--navy);border-radius:5px}
+.bar span:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}
+.grid button{border:1.5px solid;border-radius:6px;height:44px;font-weight:600;padding:0}
+
+dialog{border:0;border-radius:14px;padding:26px;max-width:520px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 12px 50px #0b162b66}
+dialog::backdrop{background:#0b162b8c}
+dialog h2{font:700 24px/1.25 var(--read);margin-bottom:10px}
+dialog ul{padding-left:20px;margin:10px 0}
+dialog .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+@media (max-width:860px){
+  .app{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+  .swap{display:grid;grid-template-columns:1fr 1fr;background:#fff;padding:8px 12px;gap:8px;border-bottom:1px solid var(--line)}
+  .swap .btn{padding:6px}
+  .swap .btn[aria-pressed=true]{background:var(--navy);color:#fff}
+  .panes{grid-template-columns:minmax(0,1fr)}
+  #read{border:0}
+  .app[data-side=ask] #read,.app[data-side=read] #ask{display:none}
+  .wide{display:none}.top{padding:6px 10px;gap:8px}.top b{font-size:17px}.top .btn{padding:5px 10px}
+  .tabs button{padding:8px 12px}
+  .group{padding:16px 14px}
+  .opts{padding-left:0}.q>.pick,.q>input{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:no-preference){.pane{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<script>
+/* ===== CHỈ CẦN SỬA DÒNG DƯỚI ĐÂY =====
+   Dán link ứng dụng web của Google Apps Script (kết thúc bằng /exec) vào giữa hai dấu nháy. */
+const LINK_NHAN_DIEM = "https://script.google.com/macros/s/AKfycbxObwSE64NW7rlk5hOiM5_fAmANce2bTlJF49h_1SrfLQrYpcm-KRS8K2n_OfwKGUs/exec";
+</script>
+<div id="root"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+/* ===== DỮ LIỆU ĐỀ =====
+   Trang này không chứa đáp án. Đáp án nằm trong Google Apps Script và chỉ được gửi về sau khi nộp bài. */
+const TESTS = [
+ {
+  "id": "1",
+  "name": "Reading Test 1",
+  "theme": "Christmas and culture",
+  "min": 80,
+  "passages": [
+   {
+    "title": "Northbridge Winter Market: Visitor Information",
+    "time": "You should spend about 20 minutes on Questions 1–20, which are based on Reading Passage 1 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "Welcome.",
+      "s": [
+       "Northbridge Winter Market has been held in the old town square every December since 1998.",
+       "It began with just twelve wooden stalls selling hand-made gifts and now hosts more than 150, making it the largest Christmas market in the region.",
+       "The market runs from 28 November to 23 December.",
+       "It is open from 11 am to 8 pm on weekdays and from 10 am to 9 pm at weekends, except on 23 December, when it closes at 6 pm."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "Getting there.",
+      "s": [
+       "The old town is closed to private cars during the market.",
+       "Visitors are encouraged to use the Winter Express, a free shuttle bus that runs every fifteen minutes from the railway station and from the Riverside car park.",
+       "Parking at Riverside costs £4 for the day, but the fee is waived for anyone showing a valid train ticket.",
+       "Cyclists can leave their bikes at the secure racks beside the library, although the council advises that these fill up quickly on Saturdays."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "Tickets and entry.",
+      "s": [
+       "Entry to the market itself is free.",
+       "However, a timed ticket is required for the Ice Garden, an outdoor skating area beside the cathedral, because only 200 people are allowed on the ice at one time.",
+       "Tickets cost £9 for adults and £5 for children under twelve, and skate hire is included.",
+       "Tickets for weekday sessions can be bought on the day, but weekend sessions must be booked online at least 48 hours in advance.",
+       "A family ticket, covering two adults and up to three children, is available for £25."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "Food and drink.",
+      "s": [
+       "More than forty stalls sell food and drink, and visitors with special diets are well catered for.",
+       "A green flag above a stall means that every item on sale is vegetarian, while a blue flag indicates that the stall offers gluten-free options.",
+       "The traditional spiced apple drink, served warm in a reusable ceramic mug, is the market's most popular product.",
+       "Customers pay a £3 deposit for the mug, which is refunded when it is returned to any drinks stall.",
+       "The organisers introduced the scheme in 2017 and say that it has reduced single-use cup waste by around 90 per cent."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "Entertainment.",
+      "s": [
+       "Choirs from local schools perform on the main stage every evening at 5.30 pm.",
+       "On Saturdays at 2 pm there is a puppet show for young children in the Guildhall, which seats 80; seats are given out on a first-come, first-served basis.",
+       "The Lantern Parade, in which children carry hand-made paper lanterns through the streets, takes place on the final Sunday of the market, 17 December, starting at the library.",
+       "Workshops for making lanterns are held in the library on 9 and 10 December, and places must be reserved by telephone."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "Access and safety.",
+      "s": [
+       "The market is largely step-free, and a limited number of wheelchairs can be borrowed free of charge from the information point near the main entrance.",
+       "Assistance dogs are welcome throughout.",
+       "Because the crowds can be heavy after 6 pm, the organisers recommend that families with pushchairs visit before 4 pm.",
+       "Lost children should be reported to any steward in a yellow jacket; there are no loudspeaker announcements for this purpose.",
+       "Anyone who wishes to make a complaint or suggestion should email the organisers rather than telephone, as the information point does not take calls."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "notes",
+      "title": "Northbridge Winter Market: notes",
+      "items": [
+       "Number of stalls in the first year: {1}",
+       "The market closes at {2} on 23 December.",
+       "Name of the free shuttle bus: the {3}",
+       "Parking at Riverside is free if you show a valid {4}",
+       "Maximum number of people on the ice at one time: {5}",
+       "Weekend skating sessions must be booked online at least {6} in advance.",
+       "Cost of a family ticket for the Ice Garden: £{7}"
+      ],
+      "from": 1,
+      "to": 7,
+      "ins": ["Complete the notes below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     },
+     {
+      "type": "tf",
+      "from": 8,
+      "to": 13,
+      "items": [
+       {
+        "n": 8,
+        "q": "The market has taken place every year since 1998."
+       },
+       {
+        "n": 9,
+        "q": "Parking at Riverside costs more than a child's ticket for the Ice Garden."
+       },
+       {
+        "n": 10,
+        "q": "Visitors must pay an extra charge to hire skates."
+       },
+       {
+        "n": 11,
+        "q": "The spiced apple drink is the cheapest item sold at the market."
+       },
+       {
+        "n": 12,
+        "q": "The organisers use loudspeakers to announce the names of lost children."
+       },
+       {
+        "n": 13,
+        "q": "Stewards at the market are trained in first aid."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the information given in Reading Passage 1?",
+       "Choose",
+       "TRUE if the statement agrees with the information",
+       "FALSE if the statement contradicts the information",
+       "NOT GIVEN if there is no information on this"
+      ]
+     },
+     {
+      "type": "mc",
+      "from": 14,
+      "to": 20,
+      "items": [
+       {
+        "n": 14,
+        "q": "According to the information, why is a timed ticket needed for the Ice Garden?",
+        "o": [
+         ["A", "to reduce queues at the cathedral"],
+         ["B", "to protect the ice from damage"],
+         ["C", "because the number of skaters is limited"]
+        ]
+       },
+       {
+        "n": 15,
+        "q": "Families with pushchairs are advised to",
+        "o": [
+         ["A", "avoid the market on Saturdays"],
+         ["B", "visit before 4 pm"],
+         ["C", "use the Riverside car park"]
+        ]
+       },
+       {
+        "n": 16,
+        "q": "To get the £3 deposit back, customers must",
+        "o": [
+         ["A", "return the mug to any drinks stall"],
+         ["B", "return the mug to the stall where they bought it"],
+         ["C", "show a receipt at the information point"]
+        ]
+       },
+       {
+        "n": 17,
+        "q": "A blue flag above a stall shows that",
+        "o": [
+         ["A", "all of the food is vegetarian"],
+         ["B", "the stall sells drinks only"],
+         ["C", "some gluten-free food is available"]
+        ]
+       },
+       {
+        "n": 18,
+        "q": "What is the stated purpose of the mug deposit scheme?",
+        "o": [
+         ["A", "to raise money for local schools"],
+         ["B", "to reduce waste from disposable cups"],
+         ["C", "to keep drinks warm for longer"]
+        ]
+       },
+       {
+        "n": 19,
+        "q": "What is said about the lantern-making workshops?",
+        "o": [
+         ["A", "Places have to be reserved by telephone."],
+         ["B", "They take place on the day of the parade."],
+         ["C", "They are free for children under twelve."]
+        ]
+       },
+       {
+        "n": 20,
+        "q": "What is true of the information point?",
+        "o": [
+         ["A", "It takes complaints by telephone."],
+         ["B", "It announces lost children."],
+         ["C", "It lends wheelchairs without charge."]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B or C."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The Making of a Modern Christmas",
+    "time": "You should spend about 25 minutes on Questions 21–40, which are based on Reading Passage 2 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "",
+      "s": [
+       "Few festivals are as familiar as Christmas, yet many of the customs people regard as ancient are surprisingly recent.",
+       "The festival is observed by Christians to mark the birth of Jesus, but the New Testament gives no date for it.",
+       "The earliest surviving record of a Christmas celebration on 25 December comes from Rome in the year 336, and it was probably some decades later that the practice spread widely across the Roman world.",
+       "Historians still disagree about why that date was chosen."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "",
+      "s": [
+       "One long-standing theory holds that the date was selected to coincide with Saturnalia, a Roman midwinter festival associated with feasting, gift-giving and a temporary relaxation of social rules.",
+       "Others, however, point out that early Christian writers calculated the date on theological grounds, reasoning that Jesus had been conceived on the same calendar day on which, according to tradition, he later died in spring, which placed his birth nine months later.",
+       "The truth may lie in a combination of these influences, and the fact that midwinter was already a time of celebration across much of Europe certainly helped the new festival to take root."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "",
+      "s": [
+       "As Christianity spread north, local midwinter customs were absorbed rather than erased.",
+       "The evergreen decorations used in Germanic and Scandinavian regions, for example, were gradually associated with Christmas, and the word Yule still survives in English as a poetic term for the season.",
+       "Yet the relationship between church and celebration was never entirely comfortable.",
+       "Medieval Christmas could be a boisterous affair, with heavy drinking and public disorder, and some clerics complained that the festival had drifted far from its religious purpose."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "",
+      "s": [
+       "This unease reached a peak in the seventeenth century.",
+       "In 1647, the English Parliament, dominated by Puritans, abolished Christmas as a public holiday, ordering shops to open and condemning feasting as sinful.",
+       "The ban provoked riots in several towns and was widely ignored, and it was lifted when the monarchy was restored in 1660.",
+       "A similar law in the colony of Massachusetts made celebrating Christmas punishable by a fine from 1659 until 1681.",
+       "Such episodes show that, far from being a universally loved tradition, Christmas was for a time a source of political and religious conflict."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "",
+      "s": [
+       "The festival's transformation into the family-centred holiday familiar today occurred largely in the nineteenth century.",
+       "In Britain, an influential factor was the growing middle class, which had both the leisure and the money to celebrate at home.",
+       "The publication in 1843 of Charles Dickens's novella A Christmas Carol, with its message of generosity towards the poor, helped to link the season with charity and goodwill.",
+       "In the same year, a civil servant named Henry Cole commissioned the first commercially produced Christmas card, a development made possible by the introduction of the cheap penny post a few years earlier."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "",
+      "s": [
+       "The Christmas tree, too, owes its popularity in Britain and North America to a specific moment.",
+       "Decorated fir trees had been a German tradition for centuries and had been brought to Britain by royal households earlier, but a magazine illustration of 1848 showing Queen Victoria, her husband Prince Albert and their children gathered around a tree made the custom fashionable almost overnight.",
+       "When a version of the picture, with the royal crown and moustache removed, appeared in an American publication in 1850, it presented the tree as a model of respectable domestic life."
+      ]
+     },
+     {
+      "l": "G",
+      "h": "",
+      "s": [
+       "Perhaps the most commercialised figure of the modern festival is Santa Claus, who developed from the legend of Saint Nicholas, a fourth-century bishop known for secret acts of generosity.",
+       "Dutch settlers carried the tradition to North America, and a poem published in 1823 helped to establish his reindeer-drawn sleigh.",
+       "A popular belief holds that a soft-drink company invented Santa's red costume in the 1930s.",
+       "In fact, red-suited Santas appeared in illustrations decades earlier; the company's advertisements merely helped to standardise an image that already existed."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "head",
+      "from": 21,
+      "to": 26,
+      "items": [
+       {
+        "n": 21,
+        "q": "Paragraph B"
+       },
+       {
+        "n": 22,
+        "q": "Paragraph C"
+       },
+       {
+        "n": 23,
+        "q": "Paragraph D"
+       },
+       {
+        "n": 24,
+        "q": "Paragraph E"
+       },
+       {
+        "n": 25,
+        "q": "Paragraph F"
+       },
+       {
+        "n": 26,
+        "q": "Paragraph G"
+       }
+      ],
+      "optTitle": "List of Headings",
+      "ins": ["Reading Passage 2 has 7 paragraphs, A–G.", "Choose the correct heading for paragraphs B–G from the list of headings below."],
+      "opts": [
+       ["i", "The uncertain beginnings of a celebrated date"],
+       ["ii", "Rival explanations for the choice of date"],
+       ["iii", "Local customs absorbed by the new festival"],
+       ["iv", "A festival outlawed by governments"],
+       ["v", "Literature, cards and the nineteenth-century family holiday"],
+       ["vi", "How a royal family made a German custom fashionable"],
+       ["vii", "The development of Santa Claus and a widespread misunderstanding"],
+       ["viii", "The decline of Christmas in the twentieth century"],
+       ["ix", "The influence of Christmas on other religious festivals"],
+       ["x", "Early attempts to ban the sale of Christmas decorations"]
+      ],
+      "example": "Paragraph A i"
+     },
+     {
+      "type": "yn",
+      "from": 27,
+      "to": 33,
+      "items": [
+       {
+        "n": 27,
+        "q": "Historians have reached agreement about why 25 December was chosen."
+       },
+       {
+        "n": 28,
+        "q": "The writer suggests that more than one factor may explain the choice of date."
+       },
+       {
+        "n": 29,
+        "q": "The Puritan ban on Christmas in 1647 was strongly supported by ordinary people."
+       },
+       {
+        "n": 30,
+        "q": "The Massachusetts law was more severe than the English law."
+       },
+       {
+        "n": 31,
+        "q": "Dickens's novella contributed to a link between Christmas and charity."
+       },
+       {
+        "n": 32,
+        "q": "Christmas trees were unknown in Britain before 1848."
+       },
+       {
+        "n": 33,
+        "q": "Red-suited Santa Claus figures existed before the 1930s."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the claims of the writer in Reading Passage 2?",
+       "Choose",
+       "YES if the statement agrees with the claims of the writer",
+       "NO if the statement contradicts the claims of the writer",
+       "NOT GIVEN if it is impossible to say what the writer thinks about this"
+      ]
+     },
+     {
+      "type": "summary",
+      "title": "Many Christmas customs developed gradually",
+      "text": "In northern Europe, existing midwinter traditions, such as the use of {34}, were absorbed into the new festival. In the Middle Ages, some church leaders complained that celebrations had drifted far from their {35}. In 1647 the English Parliament, which was dominated by {36}, abolished Christmas as a public holiday, but the ban ended in {37}. In the nineteenth century, the growing {38} class had the money to celebrate at home. Henry Cole's Christmas card was made possible by the cheap {39}. A magazine picture of Queen Victoria and her family around a tree, published in {40}, made the Christmas tree fashionable.",
+      "from": 34,
+      "to": 40,
+      "ins": ["Complete the summary below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     }
+    ]
+   },
+   {
+    "title": "Why Rituals Matter",
+    "time": "You should spend about 35 minutes on Questions 41–60, which are based on Reading Passage 3 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "",
+      "s": [
+       "From the lighting of Advent candles to the pouring of tea in a Japanese ceremony, rituals are found in every known human society.",
+       "For much of the twentieth century, psychologists tended to regard them as irrational habits, remnants of a pre-scientific age that served little practical purpose.",
+       "Over the past two decades, however, a growing body of experimental research has challenged this view, suggesting that rituals can have measurable effects on how people think, feel and perform."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "",
+      "s": [
+       "A central difficulty in studying rituals is defining them.",
+       "The anthropologist Dr Helena Marsh argues that what distinguishes a ritual from an ordinary routine is that its steps are fixed and have no obvious causal connection to the goal.",
+       "Brushing one's teeth, she points out, directly removes bacteria, whereas walking three times around a table before an examination cannot logically influence the result.",
+       "Her critics, among them the sociologist Professor Idris Kaleb, object that this definition is too narrow, since many rituals, such as a wedding vow, are meaningful precisely because participants understand them to change a person's social status."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "",
+      "s": [
+       "Much of the recent experimental work has focused on anxiety.",
+       "In one series of studies conducted by a team led by the psychologist Dr Lena Ortiz, volunteers were asked to sing in front of strangers, a task most people find stressful.",
+       "Half of them were told to perform a short sequence of actions beforehand, which involved drawing their feelings on paper, sprinkling salt on the drawing and counting aloud to five.",
+       "The remainder were asked simply to sit quietly.",
+       "Those who had carried out the sequence reported lower anxiety and, according to independent judges, sang more accurately.",
+       "Heart-rate measurements confirmed that they were physiologically calmer."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "",
+      "s": [
+       "Ortiz suggests that the effect arises because rituals restore a sense of control.",
+       "When people face uncertain situations, they feel a loss of control, and performing a predictable series of actions may counteract this.",
+       "Consistent with that view, the benefits of ritual appear to be greatest in situations where outcomes depend largely on chance rather than skill.",
+       "Performance anxiety, exam stress and the anticipation of medical results all fall into this category."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "",
+      "s": [
+       "A second line of research examines the social functions of rituals.",
+       "Marsh and her colleagues observed communities in which people performed synchronised movements, such as group dances, and then took part in a financial game with other members.",
+       "Participants who had moved in time with others contributed more to a shared fund than those who had moved independently.",
+       "The researchers interpret this as evidence that shared rituals create trust, a pattern that appeared in a number of different societies."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "",
+      "s": [
+       "Not all findings are positive.",
+       "Kaleb warns that rituals can also reinforce group boundaries, making members more suspicious of outsiders.",
+       "Initiation ceremonies in particular, which often involve discomfort or humiliation, may increase loyalty to a group but at the cost of fairness towards those who do not belong.",
+       "He also argues that most laboratory experiments use invented rituals, which lack the emotional and cultural meaning of real ones, so that the results may misrepresent the real-world effects."
+      ]
+     },
+     {
+      "l": "G",
+      "h": "",
+      "s": [
+       "Ortiz accepts the criticism but notes that an unexpected result of using invented rituals is that they appear to work even when participants do not believe in them.",
+       "People in her studies who described the actions as silly still showed reduced anxiety.",
+       "This suggests that belief, long assumed to be essential, may be less important than the act itself.",
+       "Marsh is more cautious, suggesting that belief may matter more in rituals connected with religious or national identity than in short private routines."
+      ]
+     },
+     {
+      "l": "H",
+      "h": "",
+      "s": ["What the researchers agree on is that rituals deserve more serious attention than they have received.", "At a time when many people report feeling disconnected from traditional institutions, understanding why certain actions bring comfort, and in which circumstances they might do harm, could prove valuable to educators, employers and health professionals alike."]
+     }
+    ],
+    "groups": [
+     {
+      "type": "mc",
+      "from": 41,
+      "to": 45,
+      "items": [
+       {
+        "n": 41,
+        "q": "In paragraph A, the writer says that many twentieth-century psychologists regarded rituals as",
+        "o": [
+         ["A", "harmful to health."],
+         ["B", "irrational habits of little use."],
+         ["C", "found only in religious life."],
+         ["D", "too complex to study scientifically."]
+        ]
+       },
+       {
+        "n": 42,
+        "q": "According to Marsh, a ritual differs from a routine because",
+        "o": [
+         ["A", "it is always carried out in a group."],
+         ["B", "it is understood to have a religious meaning."],
+         ["C", "its steps are fixed and not causally linked to the goal."],
+         ["D", "it takes more time to complete."]
+        ]
+       },
+       {
+        "n": 43,
+        "q": "Why does Kaleb disagree with Marsh's definition?",
+        "o": [
+         ["A", "It ignores the social meaning that some rituals carry."],
+         ["B", "It is based on too few societies."],
+         ["C", "It includes everyday activities such as brushing teeth."],
+         ["D", "It contradicts Ortiz's research."]
+        ]
+       },
+       {
+        "n": 44,
+        "q": "In the singing study, the volunteers who performed the sequence of actions",
+        "o": [
+         ["A", "were more relaxed and sang more accurately."],
+         ["B", "had faster heart rates than the others."],
+         ["C", "were told that the actions would improve their singing."],
+         ["D", "refused to take part in the final task."]
+        ]
+       },
+       {
+        "n": 45,
+        "q": "What is the writer's main purpose in paragraph H?",
+        "o": [
+         ["A", "to dismiss the research described earlier"],
+         ["B", "to suggest that the findings could have wider uses"],
+         ["C", "to criticise the methods used by Kaleb"],
+         ["D", "to recommend that everyone should adopt rituals"]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B, C or D."
+      ]
+     },
+     {
+      "type": "match",
+      "from": 46,
+      "to": 50,
+      "items": [
+       {
+        "n": 46,
+        "q": "Rituals appear to work even when people think they are silly."
+       },
+       {
+        "n": 47,
+        "q": "Some rituals give people a new position in society."
+       },
+       {
+        "n": 48,
+        "q": "Moving in time with others leads to greater cooperation."
+       },
+       {
+        "n": 49,
+        "q": "Initiation ceremonies may cause unfairness towards outsiders."
+       },
+       {
+        "n": 50,
+        "q": "Belief may be more important in rituals linked to national or religious identity."
+       }
+      ],
+      "optTitle": "List of researchers",
+      "ins": ["Match each statement with the correct researcher, A, B or C.", "NB You may use any letter more than once."],
+      "opts": [
+       ["A", "Helena Marsh"],
+       ["B", "Lena Ortiz"],
+       ["C", "Idris Kaleb"]
+      ]
+     },
+     {
+      "type": "flow",
+      "items": [
+       "Volunteers were asked to {51} in front of strangers.",
+       "Half of the volunteers carried out a sequence: they drew their feelings, sprinkled {52} on the drawing and counted aloud to {53}.",
+       "The other half were asked to {54} quietly.",
+       "Result: lower anxiety was reported, and heart-rate data showed that the first group was {55}."
+      ],
+      "from": 51,
+      "to": 55,
+      "ins": ["Complete the flow-chart below.", "Choose NO MORE THAN TWO WORDS from the passage for each answer."]
+     },
+     {
+      "type": "short",
+      "from": 56,
+      "to": 60,
+      "items": [
+       {
+        "n": 56,
+        "q": "What did early twentieth-century psychologists think rituals were remnants of?"
+       },
+       {
+        "n": 57,
+        "q": "What did people who moved in time with others contribute more money to?"
+       },
+       {
+        "n": 58,
+        "q": "What type of rituals does Kaleb say most laboratory experiments use?"
+       },
+       {
+        "n": 59,
+        "q": "Whom may initiation ceremonies make members more suspicious of?"
+       },
+       {
+        "n": 60,
+        "q": "What have many people lost their connection with, according to paragraph H?"
+       }
+      ],
+      "ins": ["Answer the questions below.", "Choose NO MORE THAN THREE WORDS from the passage for each answer."]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "name": "Reading Test 2",
+  "theme": "War and world history",
+  "min": 80,
+  "passages": [
+   {
+    "title": "Harbourside Maritime and War Museum: Visitor Guide",
+    "time": "You should spend about 20 minutes on Questions 1–20, which are based on Reading Passage 1 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "About the museum.",
+      "s": [
+       "The Harbourside Maritime and War Museum occupies a former naval dockyard on the east bank of the river.",
+       "Opened in 1987, it houses around 40,000 objects, ranging from ship models to letters written by sailors and soldiers.",
+       "The museum is open Tuesday to Sunday from 9.30 am to 5 pm, with last entry at 4 pm.",
+       "It is closed on Mondays and from 24 to 26 December.",
+       "General admission is £12 for adults; children under sixteen enter free, and a concession price of £8 applies to students and visitors over sixty-five."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "The Convoy Gallery.",
+      "s": [
+       "Located on the ground floor, this gallery tells the story of the supply ships that crossed the Atlantic during the Second World War.",
+       "Its centrepiece is a nine-metre cutaway model of a merchant vessel, which visitors may walk through.",
+       "Interactive screens allow users to plot the route of a real convoy and make decisions as its commander.",
+       "The gallery is the most popular with school groups, who should book at least three weeks in advance."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "The Home Front Exhibition.",
+      "s": [
+       "On the first floor, this exhibition examines everyday life in the city between 1939 and 1945.",
+       "Displays include ration books, a reconstructed air-raid shelter and a collection of children's drawings.",
+       "The reconstructed shelter is dark and narrow, and visitors who prefer to avoid enclosed spaces can use an alternative route.",
+       "An audio guide, available in English, French and Mandarin, is included in the standard ticket price."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "Letters from the Front.",
+      "s": [
+       "Housed in a quiet room on the second floor, this small exhibition presents letters written by serving personnel during the First World War.",
+       "Because the originals are fragile, they are replaced every three months and exhibited in low light.",
+       "Handwriting workshops, in which visitors learn to read the script of the period, are held on the first Saturday of each month and cost £5 in addition to admission."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "The Conservation Studio.",
+      "s": [
+       "Visitors can watch conservators repair objects through a glass wall on the ground floor.",
+       "The studio is not open to the public, but a conservator answers questions at the window between 11 am and 12 noon on weekdays.",
+       "The studio's current project is the restoration of a 1940s lifeboat, which is expected to be completed by next spring."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "Café and shop.",
+      "s": [
+       "The Anchor Café, on the ground floor, serves hot meals from noon until 3 pm and snacks all day.",
+       "Reservations are not accepted.",
+       "The museum shop sells books, prints and hand-made models, and members receive a 15 per cent discount there.",
+       "Membership costs £35 per year and includes unlimited free entry.",
+       "Photography is permitted in all galleries without flash, except in Letters from the Front, where cameras may not be used."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "match",
+      "from": 1,
+      "to": 5,
+      "items": [
+       {
+        "n": 1,
+        "q": "a place where visitors can see work being carried out"
+       },
+       {
+        "n": 2,
+        "q": "an alternative route for people who dislike confined spaces"
+       },
+       {
+        "n": 3,
+        "q": "an opportunity to learn to read old handwriting"
+       },
+       {
+        "n": 4,
+        "q": "a reduced ticket price for certain groups of people"
+       },
+       {
+        "n": 5,
+        "q": "advice to educational groups about reservations"
+       }
+      ],
+      "optTitle": "Sections",
+      "ins": ["Which section contains the following information?", "NB You may use any letter more than once."],
+      "opts": [
+       ["A", "About the museum"],
+       ["B", "The Convoy Gallery"],
+       ["C", "The Home Front Exhibition"],
+       ["D", "Letters from the Front"],
+       ["E", "The Conservation Studio"],
+       ["F", "Café and shop"]
+      ]
+     },
+     {
+      "type": "table",
+      "head": [
+       "Area",
+       "Location",
+       "Main feature"
+      ],
+      "rows": [
+       [
+        "Convoy Gallery",
+        "Ground floor",
+        "Nine-metre {6} of a merchant vessel that visitors can walk through"
+       ],
+       [
+        "Home Front Exhibition",
+        "{7} floor",
+        "Reconstructed air-raid shelter; audio guide in English, French and {8}"
+       ],
+       [
+        "Letters from the Front",
+        "Second floor",
+        "Letters are replaced every {9} months"
+       ],
+       [
+        "Conservation Studio",
+        "Ground floor",
+        "Restoration of a {10} lifeboat"
+       ]
+      ],
+      "from": 6,
+      "to": 10,
+      "ins": ["Complete the table below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     },
+     {
+      "type": "tf",
+      "from": 11,
+      "to": 15,
+      "items": [
+       {
+        "n": 11,
+        "q": "The museum is closed on 25 December."
+       },
+       {
+        "n": 12,
+        "q": "Children aged fifteen can enter the museum without paying."
+       },
+       {
+        "n": 13,
+        "q": "The model ship in the Convoy Gallery was built by former sailors."
+       },
+       {
+        "n": 14,
+        "q": "Visitors must pay extra to use the audio guide."
+       },
+       {
+        "n": 15,
+        "q": "Visitors can reserve a table at the Anchor Café."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the information given in Reading Passage 1?",
+       "Choose",
+       "TRUE if the statement agrees with the information",
+       "FALSE if the statement contradicts the information",
+       "NOT GIVEN if there is no information on this"
+      ]
+     },
+     {
+      "type": "mc",
+      "from": 16,
+      "to": 20,
+      "items": [
+       {
+        "n": 16,
+        "q": "What can visitors do in the Convoy Gallery?",
+        "o": [
+         ["A", "take command of a convoy on screen"],
+         ["B", "board a real merchant ship"],
+         ["C", "listen to recordings of sailors"],
+         ["D", "watch conservators at work"]
+        ]
+       },
+       {
+        "n": 17,
+        "q": "Why are the letters in Letters from the Front replaced regularly?",
+        "o": [
+         ["A", "to make room for new donations"],
+         ["B", "to keep visitors interested"],
+         ["C", "because the originals are fragile"],
+         ["D", "because the room is very dark"]
+        ]
+       },
+       {
+        "n": 18,
+        "q": "When can visitors put questions to a conservator?",
+        "o": [
+         ["A", "at any time the museum is open"],
+         ["B", "at a fixed time on weekdays"],
+         ["C", "only by appointment"],
+         ["D", "on the first Saturday of the month"]
+        ]
+       },
+       {
+        "n": 19,
+        "q": "What is true of the Anchor Café?",
+        "o": [
+         ["A", "It is open only for snacks."],
+         ["B", "It requires a booking."],
+         ["C", "It is on the first floor."],
+         ["D", "It serves hot meals in the middle of the day."]
+        ]
+       },
+       {
+        "n": 20,
+        "q": "What is one benefit of membership?",
+        "o": [
+         ["A", "priority booking for school visits"],
+         ["B", "unlimited free entry"],
+         ["C", "free handwriting workshops"],
+         ["D", "a discount at the café"]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B, C or D."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The Christmas Truce of 1914",
+    "time": "You should spend about 25 minutes on Questions 21–40, which are based on Reading Passage 2 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "",
+      "s": [
+       "In the final weeks of 1914, a remarkable event took place along parts of the Western Front.",
+       "In the days around 25 December, soldiers on opposing sides of the trench lines in Belgium and northern France briefly stopped fighting, left their positions and met in the area between the trenches known as no man's land.",
+       "Letters and diaries describe exchanges of cigarettes, food and souvenirs, the burial of the dead, and, in a few accounts, informal games of football.",
+       "The Christmas Truce has since become one of the most widely remembered episodes of the First World War."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "",
+      "s": [
+       "The truce did not come from any decision by commanders.",
+       "Indeed, it was entirely spontaneous and unofficial.",
+       "In early December, Pope Benedict XV had appealed for an official ceasefire so that the Christmas message of peace could be honoured, but the governments of the warring nations rejected the proposal.",
+       "What happened instead arose at the level of ordinary soldiers, many of whom had expected the war to be over by Christmas and were by then exhausted, cold and sickened by the mud and the constant presence of the dead."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "",
+      "s": [
+       "The way the truce began varied from place to place.",
+       "In some sectors, German soldiers placed small trees decorated with candles on the tops of their trenches and sang carols, and their opponents responded with songs of their own.",
+       "In others, soldiers shouted greetings across the lines, then cautiously climbed out with their hands raised.",
+       "Because the opposing trenches in some places were less than a hundred metres apart, the men could often hear one another's voices and had already formed a vague sense of familiarity with the enemy, an awareness that many historians believe made the truce easier."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "",
+      "s": [
+       "It would be a mistake, however, to imagine that the ceasefire was universal.",
+       "The truce was most common along the sector held by British and German forces, and was much less widespread where French and Belgian troops, whose homeland was under occupation, were facing the Germans.",
+       "In some places fighting continued as normal, and soldiers were killed on Christmas Day.",
+       "Estimates of how many men took part vary widely, although it is often said that tens of thousands were involved at the peak."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "",
+      "s": [
+       "The most famous element of the story, the football match, is also the most contested.",
+       "Several soldiers wrote home about kickabouts in no man's land, and these accounts were widely printed in newspapers.",
+       "Yet most historians now believe that the games were small, improvised and played with whatever objects were available, rather than organised matches with teams and scores.",
+       "Claims that a full match took place on a particular date have never been proved, and some researchers suspect that they grew in the telling."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "",
+      "s": [
+       "Reaction at home and among the senior officers was mixed.",
+       "Newspapers initially treated the story as a positive sign of humanity, but military leaders were alarmed that troops had grown friendly with the enemy.",
+       "Orders were issued forbidding fraternisation, and in some cases soldiers faced discipline.",
+       "By Christmas 1915, commanders had arranged for artillery bombardments to take place on the day itself, in order to prevent any repetition.",
+       "Although a small number of local truces were reported in later years, none matched the scale of the first."
+      ]
+     },
+     {
+      "l": "G",
+      "h": "",
+      "s": [
+       "Why, then, does the Christmas Truce continue to capture the public imagination?",
+       "For some, it demonstrates that ordinary people can recognise one another's humanity even in the most brutal circumstances.",
+       "Others warn against sentimentality, arguing that the truce was brief, limited and followed by years of bloody conflict, and that it did nothing to alter the course of the war.",
+       "Whichever view one takes, the episode has influenced writers, film-makers and musicians for more than a century, and it is regularly invoked in discussions of peace."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "head",
+      "from": 21,
+      "to": 26,
+      "items": [
+       {
+        "n": 21,
+        "q": "Paragraph B"
+       },
+       {
+        "n": 22,
+        "q": "Paragraph C"
+       },
+       {
+        "n": 23,
+        "q": "Paragraph D"
+       },
+       {
+        "n": 24,
+        "q": "Paragraph E"
+       },
+       {
+        "n": 25,
+        "q": "Paragraph F"
+       },
+       {
+        "n": 26,
+        "q": "Paragraph G"
+       }
+      ],
+      "optTitle": "List of Headings",
+      "ins": ["Reading Passage 2 has 7 paragraphs, A–G.", "Choose the correct heading for paragraphs B–G from the list of headings below."],
+      "opts": [
+       ["i", "A mistaken belief about the extent of the truce"],
+       ["ii", "A proposal from a religious leader and a response from the ranks"],
+       ["iii", "Why the story still matters to different people"],
+       ["iv", "An entertaining but doubtful detail"],
+       ["v", "Ways in which the contact began"],
+       ["vi", "An official attempt to prevent a repeat"],
+       ["vii", "The role of the weather in the ceasefire"],
+       ["viii", "Soldiers' attitudes to their own commanders"],
+       ["ix", "An unexpected pause in the fighting"],
+       ["x", "The effects of the truce on the later course of the war"]
+      ],
+      "example": "Paragraph A ix"
+     },
+     {
+      "type": "wordlist",
+      "title": "The Christmas Truce",
+      "text": "The Christmas Truce was {27} rather than planned by leaders, and Pope Benedict XV's request for an {28} ceasefire had been refused by the governments involved. Many ordinary soldiers were {29} by the conditions in the trenches. The truce was less common among French and Belgian troops, whose homeland was {30} by German forces. Most {31} now believe that the football games were informal and not {32} matches. Later, military {33} took steps to stop any repetition.",
+      "optTitle": "List of words",
+      "opts": [
+       ["A", "spontaneous"],
+       ["B", "official"],
+       ["C", "exhausted"],
+       ["D", "occupied"],
+       ["E", "conflict"],
+       ["F", "punished"],
+       ["G", "harmless"],
+       ["H", "organised"],
+       ["I", "historians"],
+       ["J", "commanders"]
+      ],
+      "from": 27,
+      "to": 33,
+      "ins": [
+       "Complete the summary using the list of words, A–J, below."
+      ]
+     },
+     {
+      "type": "yn",
+      "from": 34,
+      "to": 40,
+      "items": [
+       {
+        "n": 34,
+        "q": "The writer believes that senior commanders ordered the truce."
+       },
+       {
+        "n": 35,
+        "q": "The writer suggests that the short distance between some trenches made the truce easier."
+       },
+       {
+        "n": 36,
+        "q": "The truce happened equally often along all parts of the Western Front."
+       },
+       {
+        "n": 37,
+        "q": "At least 100,000 soldiers took part in the truce."
+       },
+       {
+        "n": 38,
+        "q": "The writer says that some soldiers played informal games of football."
+       },
+       {
+        "n": 39,
+        "q": "The writer states that no more local truces took place after 1914."
+       },
+       {
+        "n": 40,
+        "q": "The writer personally agrees with those who warn against sentimentality."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the claims of the writer in Reading Passage 2?",
+       "Choose",
+       "YES if the statement agrees with the claims of the writer",
+       "NO if the statement contradicts the claims of the writer",
+       "NOT GIVEN if it is impossible to say what the writer thinks about this"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Rebuilding a Lost City",
+    "time": "You should spend about 35 minutes on Questions 41–60, which are based on Reading Passage 3 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "",
+      "s": [
+       "On a summer afternoon, a visitor to Warsaw's Old Town might admire the pastel townhouses, the narrow cobbled streets and the great market square, and assume that these buildings have stood for centuries.",
+       "In reality, almost all of them were built after 1945.",
+       "By the end of the Second World War, around 85 per cent of the historic centre had been reduced to rubble, a result both of the bombing in 1939 and, more systematically, of the destruction ordered by occupying forces after the failed Warsaw Uprising of 1944.",
+       "The decision to rebuild the district as it had been, rather than replace it with something new, was one of the most unusual acts of cultural reconstruction in the twentieth century."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "",
+      "s": [
+       "The idea of reconstruction was not obvious.",
+       "Poland's capital had lost a huge proportion of its population, its economy was shattered and its new government faced urgent housing shortages.",
+       "Some architects argued that resources should be directed to modern housing and that preserving a historic district was a luxury.",
+       "Others, however, saw the rebuilding as an act of national survival: if the invaders had tried to erase Polish identity by destroying its cultural monuments, then recreating those monuments would be a form of resistance."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "",
+      "s": [
+       "The work depended on documentation that had been created before the war.",
+       "Architecture students at the city's Polytechnic had measured and drawn many of the Old Town's buildings in the 1920s and 1930s as part of their training, and some of these drawings had been hidden and saved during the occupation.",
+       "They were supplemented by photographs, by plans held in archives and by eighteenth-century paintings of the city by the Italian artist Bernardo Bellotto, whose detailed views were used to reproduce facades and the appearance of streets."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "",
+      "s": [
+       "Reconstruction did not mean exact reproduction in every respect.",
+       "Planners chose to rebuild many buildings as they had looked in an earlier historical period rather than in 1939, removing later additions they considered unattractive.",
+       "Interiors were often adapted for modern use, with new heating and plumbing, and some houses were combined to create larger flats.",
+       "Historians of architecture continue to debate whether this selectivity makes the Old Town a faithful restoration or a partly invented one."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "",
+      "s": [
+       "The project also relied on the labour of ordinary citizens.",
+       "Volunteers cleared rubble by hand, and bricks salvaged from ruined buildings were reused wherever possible.",
+       "Craftspeople trained in traditional methods, such as stonemasons, plasterers and painters, worked alongside students.",
+       "The process was slow: the Old Town Market Square was largely finished by the early 1950s, while work on the Royal Castle continued into the 1980s."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "",
+      "s": [
+       "In 1980, UNESCO added the Historic Centre of Warsaw to its World Heritage List.",
+       "The decision was significant because the organisation had normally listed sites for their authenticity, valuing original material above all.",
+       "In this case, the committee acknowledged that the city was a reconstruction but judged that the rebuilding was an outstanding example of the recreation of a historic period, and a symbol of the determination of a nation to preserve its heritage."
+      ]
+     },
+     {
+      "l": "G",
+      "h": "",
+      "s": [
+       "Not everyone accepts this verdict.",
+       "Critics argue that the rebuilding gives visitors a falsely cheerful picture of the past, in which the damage of war has been tidied away.",
+       "Defenders reply that the buildings were never intended as museum pieces, but as places where people live and work, and that the very absence of original stone is itself a testament to what the city endured.",
+       "The district has also become a model for other cities: planners elsewhere in Europe have studied Warsaw's example when considering how to restore their own damaged centres."
+      ]
+     },
+     {
+      "l": "H",
+      "h": "",
+      "s": [
+       "The Old Town today receives large numbers of visitors every year, most of whom are unaware of how recently the buildings were constructed.",
+       "Perhaps the most telling feature is a small display of photographs of the ruins, which can be found close to the main square.",
+       "The contrast between those images and the streets outside shows what the project achieved, and what it cost."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "mc",
+      "from": 41,
+      "to": 44,
+      "items": [
+       {
+        "n": 41,
+        "q": "What does the writer imply about many visitors to the Old Town?",
+        "o": [
+         ["A", "They know that it was rebuilt after the war."],
+         ["B", "They may believe that the buildings are centuries old."],
+         ["C", "They are more interested in the market square than in the history."],
+         ["D", "They expect it to look like other European cities."]
+        ]
+       },
+       {
+        "n": 42,
+        "q": "What argument did some architects make against reconstruction?",
+        "o": [
+         ["A", "Poland lacked skilled craftspeople."],
+         ["B", "Resources were needed more urgently for new housing."],
+         ["C", "Historic districts were not important to ordinary people."],
+         ["D", "The invaders would destroy the buildings again."]
+        ]
+       },
+       {
+        "n": 43,
+        "q": "Why were the architecture students' drawings valuable?",
+        "o": [
+         ["A", "They recorded buildings as they were before the war."],
+         ["B", "They showed how to repair damaged stonework."],
+         ["C", "They were the only documents that survived."],
+         ["D", "They had been made by the occupying forces."]
+        ]
+       },
+       {
+        "n": 44,
+        "q": "What does the writer say about the debate described in paragraph D?",
+        "o": [
+         ["A", "It has now been settled."],
+         ["B", "It concerns how faithful the reconstruction was."],
+         ["C", "It is mainly about the cost of the work."],
+         ["D", "It started after UNESCO's decision."]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B, C or D."
+      ]
+     },
+     {
+      "type": "match",
+      "from": 45,
+      "to": 49,
+      "items": [
+       {
+        "n": 45,
+        "q": "After the failed uprising in 1944, the occupying forces"
+       },
+       {
+        "n": 46,
+        "q": "Supporters of reconstruction believed that recreating the monuments"
+       },
+       {
+        "n": 47,
+        "q": "The paintings by Bellotto were useful because they"
+       },
+       {
+        "n": 48,
+        "q": "UNESCO's decision was unusual because, until then, the"
+       },
+       {
+        "n": 49,
+        "q": "Defenders of the rebuilding say that the lack of original stone"
+       }
+      ],
+      "optTitle": "Endings",
+      "ins": [
+       "Complete each sentence with the correct ending, A–G, below."
+      ],
+      "opts": [
+       ["A", "deliberately destroyed large parts of the historic centre."],
+       ["B", "would be a form of resistance to attempts to erase Polish identity."],
+       ["C", "showed facades and street scenes in great detail."],
+       ["D", "authenticity of original material was normally the main requirement."],
+       ["E", "is itself evidence of what the city endured."],
+       ["F", "insisted that no changes be made to the interiors."],
+       ["G", "were used to design new housing blocks."]
+      ]
+     },
+     {
+      "type": "table",
+      "head": ["Stage", "What happened"],
+      "rows": [
+       ["Records used", "Students' {50} from before the war, together with photographs, archive plans and paintings"],
+       ["Design decisions", "Planners removed later {51} that they thought unattractive; interiors were given modern {52} and plumbing"],
+       ["Labour and materials", "{53} cleared the rubble by hand, and salvaged {54} were reused"],
+       ["Progress", "The Old Town Market Square was largely finished in the {55}"]
+      ],
+      "from": 50,
+      "to": 55,
+      "ins": ["Complete the table below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     },
+     {
+      "type": "tf",
+      "from": 56,
+      "to": 60,
+      "items": [
+       {
+        "n": 56,
+        "q": "The Old Town was destroyed only by bombing in 1939."
+       },
+       {
+        "n": 57,
+        "q": "All Polish architects agreed that the Old Town should be rebuilt."
+       },
+       {
+        "n": 58,
+        "q": "Some of the students' drawings survived the war because they were hidden."
+       },
+       {
+        "n": 59,
+        "q": "Rebuilding the Royal Castle cost more than rebuilding the Market Square."
+       },
+       {
+        "n": 60,
+        "q": "Planners in other European cities have studied the Warsaw project."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the information given in Reading Passage 3?",
+       "Choose",
+       "TRUE if the statement agrees with the information",
+       "FALSE if the statement contradicts the information",
+       "NOT GIVEN if there is no information on this"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "name": "Reading Test 3",
+  "theme": "Culture and the natural world",
+  "min": 35,
+  "passages": [
+   {
+    "title": "Riverside Lantern Festival: Information for Visitors",
+    "time": "You should spend about 15 minutes on Questions 1–20, which are based on Reading Passage 1 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "The festival.",
+      "s": [
+       "The Riverside Lantern Festival, now in its eleventh year, takes place on the first Saturday of February in Harrow Park.",
+       "The festival celebrates the end of winter and attracts around 12,000 visitors.",
+       "Gates open at 4 pm, and the lantern procession begins at 6.30 pm.",
+       "Admission is free, but visitors who wish to join the procession must have a lantern."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "Lanterns.",
+      "s": [
+       "Lantern kits cost £6 each at the entrance and contain a bamboo frame, coloured paper and a battery-powered light.",
+       "Kits are also available online for £5 if ordered at least a week in advance and collected from the Welcome Tent, where online buyers may use a fast-track queue.",
+       "Those who prefer to bring a lantern from home may do so, provided it is battery-powered.",
+       "Real candles are not allowed anywhere in the park, because the grass is dry and the organisers want to reduce the risk of fire."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "Activities.",
+      "s": [
+       "Visitors can take part in free workshops in the Craft Tent between 4 pm and 6 pm.",
+       "The most popular is paper-cutting, led by a local artist, which has places for twenty people per session; places are given out in the order that people arrive.",
+       "A calligraphy table, where volunteers write visitors' names in decorative script, is open all afternoon, and donations to the park's wildlife project are welcome."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "Food.",
+      "s": [
+       "Food stalls line the eastern path of the park.",
+       "Visitors are asked to bring their own bowls and cutlery, but a set can be hired for a deposit of £2, which is returned when the items are brought back.",
+       "A selection of vegetarian dishes is available at every stall."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "Travel and safety.",
+      "s": [
+       "There is no parking in Harrow Park, and the nearest car park, at the sports centre, is a fifteen-minute walk away.",
+       "The free shuttle bus departs from the main railway station every twenty minutes from 3 pm.",
+       "Children under ten must be accompanied by an adult at all times.",
+       "In the event of heavy rain, the festival will go ahead, but the procession may be shortened; announcements will be posted on the festival website by 2 pm."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "notes",
+      "title": "Riverside Lantern Festival: notes",
+      "items": [
+       "Held on the first Saturday of {1}",
+       "Gates open at {2}",
+       "Cost of a lantern kit bought at the entrance: £{3}",
+       "Cost of a kit ordered online: £{4}",
+       "Online kits are collected from the {5}",
+       "Not allowed anywhere in the park: {6}"
+      ],
+      "from": 1,
+      "to": 6,
+      "ins": ["Complete the notes below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     },
+     {
+      "type": "tf",
+      "from": 7,
+      "to": 13,
+      "items": [
+       {
+        "n": 7,
+        "q": "The festival has taken place for more than ten years."
+       },
+       {
+        "n": 8,
+        "q": "Visitors have to pay to enter the park."
+       },
+       {
+        "n": 9,
+        "q": "Homemade lanterns containing candles may be brought to the festival."
+       },
+       {
+        "n": 10,
+        "q": "Places in the paper-cutting workshop are given to people in the order they arrive."
+       },
+       {
+        "n": 11,
+        "q": "The calligraphy table is run by professional calligraphers."
+       },
+       {
+        "n": 12,
+        "q": "Vegetarian food can be bought at every food stall."
+       },
+       {
+        "n": 13,
+        "q": "The shuttle bus runs until midnight."
+       }
+      ],
+      "ins": [
+       "Do the following statements agree with the information given in Reading Passage 1?",
+       "Choose",
+       "TRUE if the statement agrees with the information",
+       "FALSE if the statement contradicts the information",
+       "NOT GIVEN if there is no information on this"
+      ]
+     },
+     {
+      "type": "mc",
+      "from": 14,
+      "to": 17,
+      "items": [
+       {
+        "n": 14,
+        "q": "Visitors who bring their own lantern must make sure that it",
+        "o": [
+         ["A", "has a bamboo frame."],
+         ["B", "is powered by a battery."],
+         ["C", "was made at the Craft Tent."]
+        ]
+       },
+       {
+        "n": 15,
+        "q": "The organisers do not allow real candles because",
+        "o": [
+         ["A", "they are a fire risk."],
+         ["B", "they spoil the paper lanterns."],
+         ["C", "they are expensive to supply."]
+        ]
+       },
+       {
+        "n": 16,
+        "q": "What is an advantage of ordering a kit online?",
+        "o": [
+         ["A", "It includes extra workshops."],
+         ["B", "The lantern is larger."],
+         ["C", "It costs less and queues are shorter."]
+        ]
+       },
+       {
+        "n": 17,
+        "q": "The paper-cutting workshop is",
+        "o": [
+         ["A", "led by a local artist."],
+         ["B", "open to children only."],
+         ["C", "held in the evening."]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B or C."
+      ]
+     },
+     {
+      "type": "sent",
+      "items": [
+       "Visitors can hire bowls and cutlery for a deposit of £{18}",
+       "The nearest car park is a {19} walk from the park.",
+       "Information about wet weather will be posted on the {20} by 2 pm."
+      ],
+      "from": 18,
+      "to": 20,
+      "ins": ["Complete the sentences below.", "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer."]
+     }
+    ]
+   },
+   {
+    "title": "The Great Crab Migration of Christmas Island",
+    "time": "You should spend about 20 minutes on Questions 21–40, which are based on Reading Passage 2 below.",
+    "paras": [
+     {
+      "l": "A",
+      "h": "",
+      "s": [
+       "Every year, on a remote island in the Indian Ocean, millions of crabs leave the forest and head for the sea.",
+       "Christmas Island, an Australian territory, is home to the red land crab, an animal found nowhere else in such numbers, and its annual migration is regarded as one of the most spectacular wildlife events on Earth.",
+       "The island was named by a British captain who sailed past it on Christmas Day in 1643, long before any permanent settlers arrived."
+      ]
+     },
+     {
+      "l": "B",
+      "h": "",
+      "s": [
+       "The migration is triggered by the arrival of the wet season, usually between October and December, although the timing varies from year to year.",
+       "Rain provides the humidity that the crabs need, since they breathe through gills that must stay damp, and their timing is also linked to the phase of the moon.",
+       "Adult crabs, which spend most of the year in burrows in the rainforest, emerge together and travel towards the coast, a journey that can take about a week and cross difficult terrain."
+      ]
+     },
+     {
+      "l": "C",
+      "h": "",
+      "s": [
+       "On the coast, the males arrive first, dig burrows and wait for the females.",
+       "After mating, the females remain in burrows for about two weeks while their eggs develop.",
+       "They then release up to a hundred thousand eggs into the sea, normally at high tide in the early morning, before beginning the journey home.",
+       "The tiny larvae spend about a month in the ocean before returning to land as miniature crabs."
+      ]
+     },
+     {
+      "l": "D",
+      "h": "",
+      "s": [
+       "The island's human residents have adapted to the migration.",
+       "During the peak weeks, roads are closed, and special barriers guide crabs towards tunnels and bridges that carry them over busy routes.",
+       "Residents sweep crabs from the roads with brooms and drive slowly.",
+       "Even so, vehicles still kill some crabs each year."
+      ]
+     },
+     {
+      "l": "E",
+      "h": "",
+      "s": [
+       "A more serious threat is posed by an invasive species, the yellow crazy ant, which was probably introduced accidentally decades ago.",
+       "These ants spray formic acid and are believed to have killed millions of crabs.",
+       "Park managers have responded by laying bait and by introducing a tiny wasp that targets the scale insects on which the ants depend."
+      ]
+     },
+     {
+      "l": "F",
+      "h": "",
+      "s": [
+       "The crabs also matter for the forest itself.",
+       "By eating fallen leaves and seedlings, they influence which plants grow, and their burrows turn over the soil.",
+       "Scientists therefore regard the red crab as a keystone species, a species whose removal causes disproportionately large changes in an ecosystem.",
+       "Protecting the migration thus protects far more than the crabs themselves."
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "type": "head",
+      "from": 21,
+      "to": 25,
+      "items": [
+       {
+        "n": 21,
+        "q": "Paragraph B"
+       },
+       {
+        "n": 22,
+        "q": "Paragraph C"
+       },
+       {
+        "n": 23,
+        "q": "Paragraph D"
+       },
+       {
+        "n": 24,
+        "q": "Paragraph E"
+       },
+       {
+        "n": 25,
+        "q": "Paragraph F"
+       }
+      ],
+      "optTitle": "List of Headings",
+      "ins": ["Reading Passage 2 has 6 paragraphs, A–F.", "Choose the correct heading for paragraphs B–F from the list of headings below."],
+      "opts": [
+       ["i", "How local people help the crabs"],
+       ["ii", "A threat that arrived from outside"],
+       ["iii", "Why the crabs matter beyond their own species"],
+       ["iv", "The timing and route of the journey to the sea"],
+       ["v", "From mating to the next generation"],
+       ["vi", "The decline in tourism on the island"],
+       ["vii", "A famous scientist's discovery"],
+       ["viii", "The effects of climate on fishing"],
+       ["ix", "Introducing a natural spectacle"]
+      ],
+      "example": "Paragraph A ix"
+     },
+     {
+      "type": "diagram",
+      "title": "Life cycle of the red land crab",
+      "items": [
+       "Adult crabs live in burrows in the rainforest",
+       "The wet season begins; the crabs travel to the coast. The journey takes about {26}",
+       "Males dig {27} and wait for the females",
+       "Females stay in their burrows for about {28} weeks while eggs develop",
+       "Eggs are released into the sea at {29} tide",
+       "Larvae spend about a {30} in the ocean, then return to land"
+      ],
+      "from": 26,
+      "to": 30,
+      "ins": ["Label the diagram below.", "Choose NO MORE THAN TWO WORDS from the passage for each answer."]
+     },
+     {
+      "type": "mc",
+      "from": 31,
+      "to": 35,
+      "items": [
+       {
+        "n": 31,
+        "q": "How did Christmas Island get its name?",
+        "o": [
+         ["A", "It was named by its first settlers."],
+         ["B", "A ship's captain passed it on Christmas Day."],
+         ["C", "It was named after the crab migration."],
+         ["D", "It was given its name by scientists."]
+        ]
+       },
+       {
+        "n": 32,
+        "q": "What does the writer say about the timing of the migration?",
+        "o": [
+         ["A", "It is the same every year."],
+         ["B", "It depends on the temperature of the sea."],
+         ["C", "It is influenced by rain and the moon."],
+         ["D", "It is controlled by the female crabs."]
+        ]
+       },
+       {
+        "n": 33,
+        "q": "What happens during the peak weeks of the migration?",
+        "o": [
+         ["A", "Visitors are banned from the island."],
+         ["B", "Crabs are moved to the coast by lorry."],
+         ["C", "Fences are built around the forest."],
+         ["D", "Some roads are closed and crossing structures are used."]
+        ]
+       },
+       {
+        "n": 34,
+        "q": "What is said about the yellow crazy ants?",
+        "o": [
+         ["A", "They are native to the island."],
+         ["B", "They have been introduced on purpose."],
+         ["C", "They have killed crabs with acid."],
+         ["D", "They feed mainly on fallen leaves."]
+        ]
+       },
+       {
+        "n": 35,
+        "q": "What does the term keystone species refer to?",
+        "o": [
+         ["A", "a species with the largest population"],
+         ["B", "a species whose loss causes great changes in an ecosystem"],
+         ["C", "a species that lives only on islands"],
+         ["D", "a species that is protected by law"]
+        ]
+       }
+      ],
+      "ins": [
+       "Choose the correct letter, A, B, C or D."
+      ]
+     },
+     {
+      "type": "short",
+      "from": 36,
+      "to": 40,
+      "items": [
+       {
+        "n": 36,
+        "q": "In which ocean is Christmas Island located?"
+       },
+       {
+        "n": 37,
+        "q": "What do female crabs release into the sea?"
+       },
+       {
+        "n": 38,
+        "q": "Besides tunnels, what structures carry crabs over busy routes?"
+       },
+       {
+        "n": 39,
+        "q": "What chemical do yellow crazy ants spray?"
+       },
+       {
+        "n": 40,
+        "q": "What kind of insects do the introduced wasps target?"
+       }
+      ],
+      "ins": ["Answer the questions below.", "Choose NO MORE THAN TWO WORDS from the passage for each answer."]
+     }
+    ]
+   }
+  ]
+ }
+];
+</script>
+<script>
+/* ===== CHƯƠNG TRÌNH ===== */
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const root=$('#root'), dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPE={notes:'Hoàn thành ghi chú',tf:'TRUE / FALSE / NOT GIVEN',yn:'YES / NO / NOT GIVEN',mc:'Trắc nghiệm',head:'Nối tiêu đề với đoạn',match:'Nối thông tin',summary:'Hoàn thành đoạn tóm tắt',wordlist:'Hoàn thành đoạn tóm tắt',flow:'Hoàn thành sơ đồ',diagram:'Hoàn thành sơ đồ',table:'Hoàn thành bảng',sent:'Hoàn thành câu',short:'Trả lời ngắn'};
+const TEXT=new Set(['notes','summary','flow','diagram','table','sent','short']);
+
+/* ---- lưu bài ---- */
+const KEY='luyen-doc-lop8-online-v1';
+let canSave=true, S={}, me=null;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){canSave=false;return null;}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));canSave=true;}catch(e){canSave=false;}};
+/* mỗi email có phần bài làm riêng, nên nhiều em dùng chung một máy vẫn không lẫn bài */
+function save(){if(me)write(KEY+':'+me.email,S);}
+function login(p){me=p;S=read(KEY+':'+me.email)||{};
+  TESTS.forEach(t=>{t.key=S['key'+t.id]||null;const x=S[t.id];if(x&&x.status==='done'&&!t.key)delete S[t.id];});
+  write(KEY+':me',me);}
+const st=id=>S[id]||(S[id]={status:'new',ans:{}});
+
+/* ---- tra cứu ---- */
+const G={};
+TESTS.forEach(t=>{G[t.id]={};t.total=0;
+  t.passages.forEach((p,pi)=>p.groups.forEach(g=>{for(let n=g.from;n<=g.to;n++){G[t.id][n]={g,pi};t.total++;}}));});
+const byId=id=>TESTS.find(t=>t.id===id);
+const nums=t=>Array.from({length:t.total},(_,i)=>i+1);
+
+/* ---- chấm điểm: chỉ nhận đúng các cách viết trong file đáp án ---- */
+const norm=s=>String(s==null?'':s).normalize('NFC').toLowerCase()
+  .replace(/[\u2010-\u2015\u2212]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+function right(t,n,v){
+  if(!t.key) return false;
+  const k=t.key[n];
+  if(!TEXT.has(G[t.id][n].g.type)) return v===k.a;
+  const x=norm(v);
+  return x!==''&&[k.a,...k.also,...k.num].some(a=>norm(a)===x);
+}
+const filled=v=>norm(v)!=='';
+const count=(t,s,from,to)=>nums(t).filter(n=>n>=from&&n<=to&&filled(s.ans[n])).length;
+
+/* ---- trạng thái màn hình ---- */
+let cur=null, passage=0, side='ask', onlyBad=false, tick=null, lastSee=0;
+const left=s=>Math.max(0,(s.end-Date.now())/1000);
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+
+function stopClock(){if(tick){clearInterval(tick);tick=null;}}
+function startClock(){
+  stopClock();
+  const s=st(cur.id); if(s.status!=='doing'||!s.end) return;
+  const run=()=>{
+    const x=left(s),c=$('#clock'); if(c){c.textContent=mmss(x);c.classList.toggle('low',x<=300);}
+    if(x<=0) finish(true);
+  };
+  tick=setInterval(run,500); run();
+}
+window.addEventListener('pagehide',save);
+
+/* ---- thông tin học sinh ---- */
+const LINK=LINK_NHAN_DIEM.trim(), linked=/^https:\/\/script\.google\.com\/\S+\/exec$/.test(LINK);
+function form(){
+  stopClock(); save(); cur=null; closeDlg(); const p=me||{};
+  root.innerHTML=`<main class="home"><h1>Kiểm tra đọc hiểu tiếng Anh lớp 8</h1>
+  <p class="lead">Em điền thông tin trước khi làm bài. Kết quả sẽ được gửi cho giáo viên.</p>
+  ${linked?'':'<p class="warn" style="margin:0 0 20px;max-width:460px">Trang chưa nối với Google Sheet nên chưa làm bài được. Giáo viên cần dán link kết thúc bằng /exec vào dòng LINK_NHAN_DIEM trong file index.html.</p>'}
+  <form class="who" novalidate><label>Họ và tên<input name="name" autocomplete="name" maxlength="100" value="${esc(p.name||'')}"></label>
+  <label>Lớp<input name="cls" autocomplete="off" maxlength="20" placeholder="Ví dụ: 8A1" value="${esc(p.cls||'')}"></label>
+  <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="150" value="${esc(p.email||'')}"></label>
+  <p class="err" role="alert" hidden></p><button class="btn main" ${linked?"":"disabled"}>Tiếp tục</button></form></main>`;
+  $('.who').onsubmit=e=>{
+    e.preventDefault(); const f=e.target, v=k=>f.elements[k].value.replace(/\s+/g,' ').trim();
+    const x={name:v('name'),cls:v('cls').toUpperCase(),email:v('email').toLowerCase()};
+    const bad=!x.name?['name','Em chưa điền họ và tên.']:!x.cls?['cls','Em chưa điền lớp.']:!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(x.email)?['email','Email chưa đúng. Em kiểm tra lại nhé.']:null;
+    if(bad){const m=$('.err');m.textContent=bad[1];m.hidden=false;f.elements[bad[0]].focus();return;}
+    login(x); home();
+  };
+  window.scrollTo(0,0);
+}
+/* ---- trang chọn đề ---- */
+function home(){
+  stopClock(); save(); cur=null; closeDlg();
+  root.innerHTML=`<main class="home"><h1>Kiểm tra đọc hiểu tiếng Anh lớp 8</h1>
+  <p class="lead">Em cần hoàn thành cả 3 đề, làm đề nào trước cũng được. Đã nộp ${TESTS.filter(t=>st(t.id).first!=null).length}/3 đề.</p>
+  <p class="mebar"><span><b>${esc(me.name)}</b>, lớp ${esc(me.cls)}, ${esc(me.email)}</span><button class="btn" data-go="form">Đổi thông tin</button></p>
+  <div class="tests">${TESTS.map(t=>{
+    const s=st(t.id); let state='Chưa làm', cls='', acts='';
+    if(s.status==='doing'){cls='doing';
+      state=s.redo?`Đang sửa câu sai (lần đầu ${s.first}/${t.total})`:`Đang làm: ${count(t,s,1,t.total)}/${t.total} câu. <span data-left="${t.id}"></span>`;
+      acts=`<button class="btn main" data-go="resume" data-id="${t.id}">Làm tiếp</button>`;
+    }else if(s.status==='done'){cls='done';
+      state=`Đã xong: <b>${s.score}/${t.total}</b>`+(s.redone?` sau khi sửa (lần đầu ${s.first}/${t.total})`:'');
+      acts=`<button class="btn main" data-go="result" data-id="${t.id}">Xem kết quả</button><button class="btn" data-go="restart" data-id="${t.id}">Làm lại cả đề</button>`;
+    }else acts=`<button class="btn main" data-go="begin" data-id="${t.id}">Làm đề này</button>`;
+    return `<section class="test"><header><h2>${esc(t.name)}</h2><p>${esc(t.theme)}</p></header><div class="body">
+      <p class="facts">${t.total} câu, ${t.min} phút, ${t.passages.length} bài đọc</p>
+      <ul>${t.passages.map(p=>`<li>${esc(p.title)}</li>`).join('')}</ul>
+      <p class="state ${cls}">${state}</p><div class="acts">${acts}</div></div></section>`;}).join('')}</div>
+  ${canSave?'':'<p class="warn">Trình duyệt này không cho lưu bài. Em vẫn làm và nộp bài được bình thường, nhưng đừng đóng hoặc tải lại trang khi chưa nộp.</p>'}</main>`;
+  const upd=()=>$$('[data-left]').forEach(e=>{const x=left(st(e.dataset.left));
+    e.textContent=x>0?`Còn ${mmss(x)}, đồng hồ vẫn chạy.`:'Đã hết giờ, em cần nộp bài.';
+    if(x<=0)$(`[data-go=resume][data-id="${e.dataset.left}"]`).textContent='Nộp bài';});
+  upd(); tick=setInterval(upd,1000);
+  window.scrollTo(0,0);
+}
+
+/* ---- hộp thoại ---- */
+function closeDlg(){if(dlg.open)dlg.close();}
+function ask(html,acts){
+  closeDlg();
+  dlg.innerHTML=html+`<div class="acts">${acts.map((a,i)=>`<button class="btn ${a[2]||''}" data-i="${i}">${a[0]}</button>`).join('')}</div>`;
+  $$('[data-i]',dlg).forEach(b=>b.onclick=()=>{closeDlg();const f=acts[b.dataset.i][1];if(f)f();});
+  dlg.showModal();
+}
+function begin(t){
+  ask(`<h2>${esc(t.name)}</h2><p>${t.total} câu, mỗi câu 1 điểm. Thời gian làm bài: <b>${t.min} phút</b>.</p><ul>
+    <li><b>Khi đã bắt đầu, đồng hồ chạy liên tục</b>, kể cả khi em tải lại hoặc đóng trang. Hết giờ, bài tự nộp.</li>
+    <li>Câu điền từ: không viết quá số từ cho phép và phải đúng chính tả.</li>
+    <li>Viết giờ như trong bài đọc, có dấu cách (ví dụ: 5 pm). Nếu đề đã in sẵn dấu £ thì chỉ viết số.</li>
+    <li>FALSE hoặc NO: bài đọc nói ngược lại. NOT GIVEN: bài đọc không nói đến.</li>
+    <li>Chỉ dùng thông tin trong bài đọc.</li></ul>`,
+    [['Bắt đầu làm bài',()=>open(t),'main'],['Quay lại',null]]);
+}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+function open(t){const now=Date.now();S[t.id]={status:'doing',ans:{},begin:now,end:now+t.min*60000,sid:newId()};save();start(t);}
+function restart(t){ask(`<h2>Làm lại ${esc(t.name)}?</h2><p>Các câu trả lời hiện tại của đề này sẽ bị xóa.</p>`,[['Làm lại từ đầu',()=>begin(t),'main'],['Không',null]]);}
+function start(t){cur=t;passage=0;side='ask';onlyBad=false;page();startClock();}
+
+/* ---- trang làm bài / chữa bài ---- */
+const reviewing=()=>st(cur.id).status==='done';
+function blank(n,g,wide){
+  const s=st(cur.id), v=s.ans[n]||'', rev=reviewing(), lock=rev||(s.lock&&s.lock.includes(n));
+  const c=lock?(right(cur,n,v)?'right':'wrong'):'';
+  if(g.opts){
+    const lab=g.type==='wordlist'?o=>o[0]+'  '+o[1]:o=>o[0]+'. '+o[1];
+    const sel=`<select ${wide?'':''}class="${wide?'pick ':''}${c}" data-n="${n}" aria-label="Câu ${n}" ${lock?'disabled':''}><option value="">Chọn…</option>${g.opts.map(o=>`<option value="${o[0]}" ${v===o[0]?'selected':''}>${esc(lab(o))}</option>`).join('')}</select>`;
+    return wide?sel:`<span class="blank"><b>${n}</b>${sel}</span>`;
+  }
+  const inp=`<input type="text" class="${c}" data-n="${n}" value="${esc(v)}" aria-label="Câu ${n}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${lock?'readonly':''}>`;
+  return wide?inp:`<span class="blank"><b>${n}</b>${inp}</span>`;
+}
+const fill=(txt,g)=>esc(txt).replace(/\{(\d+)\}([.,]?)/g,(m,n,p)=>p?`<span style="white-space:nowrap">${blank(+n,g)}${p}</span>`:blank(+n,g));
+
+function feedback(n){
+  const t=cur,k=t.key[n],v=st(t.id).ans[n],{g}=G[t.id][n],ok=right(t,n,v);
+  const full=x=>{const o=g.opts&&g.opts.find(o=>o[0]===x)||g.type==='mc'&&g.items.find(q=>q.n===n).o.find(o=>o[0]===x);return o?`${x}. ${o[1]}`:x;};
+  const alt=k.also.filter(a=>norm(a)!==norm(k.a));
+  return `<div class="fb ${ok?'ok isok':''}" data-fb="${n}">
+    <p><span class="v">${ok?'✓ Câu '+n+': Đúng':filled(v)?'✗ Câu '+n+': Sai':'✗ Câu '+n+': Chưa trả lời'}</span></p>
+    ${filled(v)&&!ok?`<p>Em trả lời: <b>${esc(full(v))}</b></p>`:''}
+    <p>Đáp án: <b>${esc(full(k.a))}</b>${alt.length?` <span class="note">(cũng chấp nhận: ${esc(alt.join('; '))})</span>`:''}</p>
+    ${k.quote?`<p>Bằng chứng, đoạn ${k.ev[0][0]}, câu ${k.ev[0][1]}: <q lang="en">${esc(k.quote)}</q></p>`:''}
+    <p>Giải thích: ${esc(k.ex)}</p>
+    ${k.ev?`<button class="see" data-see="${n}">Xem trong bài đọc</button>`:''}</div>`;
+}
+function groupHtml(g){
+  const s=st(cur.id), rev=reviewing(), ns=[];for(let n=g.from;n<=g.to;n++)ns.push(n);
+  const allOk=rev&&ns.every(n=>right(cur,n,s.ans[n]));
+  let h=`<section class="group ${allOk?'isok':''}"><h3>Questions ${g.from}–${g.to}</h3><div class="ins" lang="en">${g.ins.map(l=>`<p>${esc(l).replace(/^(TRUE|FALSE|YES|NO|NOT GIVEN|NB)(?= )/,'<b>$1</b>').replace(/NO MORE THAN (TWO|THREE) WORDS( AND\/OR A NUMBER)?/,'<b>$&</b>')}</p>`).join('')}</div>`;
+  if(g.opts) h+=`<div class="box ${g.type==='wordlist'?'words':''}" lang="en"><h4>${esc(g.optTitle)}</h4><dl>${g.opts.map(o=>g.type==='wordlist'?`<div><dt>${o[0]}</dt><dd>${esc(o[1])}</dd></div>`:`<dt>${o[0]}</dt><dd>${esc(o[1])}</dd>`).join('')}</dl></div>`;
+  if(g.example) h+=`<p class="eg" lang="en">Example: ${esc(g.example.replace(/ (\w+)$/,' → $1'))}</p>`;
+  const each=(q,inner)=>{const ok=rev&&right(cur,q.n,s.ans[q.n]);return inner+(rev?feedback(q.n):'');};
+  if(g.type==='mc'||g.type==='tf'||g.type==='yn'){
+    h+=g.items.map(q=>{
+      const v=s.ans[q.n], ok=right(cur,q.n,v), lock=rev||(s.lock&&s.lock.includes(q.n));
+      const os=q.o||(g.type==='tf'?['TRUE','FALSE','NOT GIVEN']:['YES','NO','NOT GIVEN']).map(x=>[x]);
+      return each(q,`<fieldset class="q ${lock?'fixed':''} ${rev&&ok?'isok':''}" id="q${q.n}"><legend class="t" lang="en"><span class="num">${q.n}</span><span>${esc(q.q)}</span></legend><div class="opts ${q.o?'':'row'}" lang="en">${os.map(o=>`<label class="opt ${lock&&o[0]===cur.key[q.n].a&&(rev||ok)?'right':lock&&o[0]===v?'wrong':''}"><input type="radio" name="r${q.n}" data-n="${q.n}" value="${o[0]}" ${v===o[0]?'checked':''} ${lock?'disabled':''}>${o[1]?`<b>${o[0]}</b><span>${esc(o[1])}</span>`:`<span>${o[0]}</span>`}</label>`).join('')}</div></fieldset>`);
+    }).join('');
+  }else if(g.type==='head'||g.type==='match'||g.type==='short'){
+    h+=g.items.map(q=>each(q,`<div class="q ${rev&&right(cur,q.n,s.ans[q.n])?'isok':''}" id="q${q.n}"><div class="t" lang="en"><span class="num">${q.n}</span><span>${esc(q.q)}</span></div>${blank(q.n,g,true)}</div>`)).join('');
+  }else{
+    let b='';
+    if(g.title) b+=`<h4>${esc(g.title)}</h4>`;
+    if(g.type==='notes') b+=`<ul>${g.items.map(i=>`<li>${fill(i,g)}</li>`).join('')}</ul>`;
+    if(g.type==='sent') b+=g.items.map(i=>`<p>${fill(i,g)}</p>`).join('');
+    if(g.text) b+=`<p>${fill(g.text,g)}</p>`;
+    if(g.type==='table') b+=`<div class="scroll"><table><thead><tr>${g.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${g.rows.map(r=>`<tr>${r.map(c=>`<td>${fill(c,g)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(g.type==='flow') b+=g.items.map(i=>`<div class="step">${fill(i,g)}</div>`).join('<div class="arr">↓</div>');
+    if(g.type==='diagram') b+=`<div class="dia">${g.items.map((x,i)=>`<div class="step s${i+1} ${i?'':'first'}">${i+1}. ${fill(x,g)}</div><div class="arr ${i<5?'d'+(i+1):'up'}"></div>`).join('')}</div>`;
+    h+=`<div class="tpl" lang="en">${b}</div>`+(rev?ns.map(feedback).join(''):'');
+  }
+  return h+'</section>';
+}
+function page(target){
+  const t=cur,s=st(t.id),rev=reviewing(),p=t.passages[passage],from=p.groups[0].from,to=p.groups[p.groups.length-1].to;
+  const bad=nums(t).filter(n=>!right(t,n,s.ans[n]));
+  root.innerHTML=`<div class="app" data-side="${side}">
+  <header class="top"><button class="btn back" data-go="home">← Chọn đề</button><b><span class="wide">Reading </span>${esc(t.name.replace('Reading ',''))}</b><span class="sp"></span>
+    ${rev?`<span class="clock">${s.score}/${t.total}</span><button class="btn" data-go="result" data-id="${t.id}">Kết quả</button>`
+        :`${s.end?'<span class="clock" id="clock" role="timer"></span>':''}<button class="btn" data-go="submit">Nộp bài</button>`}</header>
+  <nav class="tabs" role="tablist">${t.passages.map((x,i)=>`<button role="tab" aria-selected="${i===passage}" data-p="${i}">Bài đọc ${i+1}<small id="pc${i}"></small></button>`).join('')}</nav>
+  <div class="swap"><button class="btn" data-side="read" aria-pressed="${side==='read'}">Bài đọc</button><button class="btn" data-side="ask" aria-pressed="${side==='ask'}">Câu hỏi</button></div>
+  <div class="panes">
+    <article class="pane" id="read" lang="en" tabindex="0"><p class="note">${esc(p.time)}</p><h2>${esc(p.title)}</h2>
+      ${p.paras.map(a=>`<p class="para"><b>${a.l}</b>${a.h?`<b>${esc(a.h)}</b> `:''}${a.s.map((x,i)=>`<span data-ev="${a.l}${i+1}">${esc(x)}</span>`).join(' ')}</p>`).join('')}
+      <button class="btn main" id="toq" hidden></button></article>
+    <section class="pane ${rev&&onlyBad?'onlybad':''}" id="ask">
+      ${rev?`<div class="rev"><button class="btn ${onlyBad?'on':''}" data-go="onlybad" aria-pressed="${onlyBad}">Chỉ xem câu sai</button>${bad.length?`<button class="btn" data-go="redo">Làm lại ${bad.length} câu sai</button>`:''}<button class="btn" data-go="restart" data-id="${t.id}">Làm lại cả đề</button></div>${bad.some(n=>n>=from&&n<=to)?'':'<p class="none">Bài đọc này em không sai câu nào.</p>'}`:''}
+      ${p.groups.map(groupHtml).join('')}
+      ${passage<t.passages.length-1?`<button class="btn main" data-p="${passage+1}">Sang bài đọc ${passage+2} →</button>`:rev?'':'<button class="btn main" data-go="submit">Nộp bài</button>'}</section>
+  </div>
+  <nav class="nav" aria-label="Danh sách câu">${nums(t).filter(n=>n>=from&&n<=to).map(n=>`<button data-j="${n}" aria-label="Câu ${n}">${n}</button>`).join('')}</nav></div>`;
+  paint();
+  if(target) jump(target);
+}
+function paint(){
+  const t=cur,s=st(t.id),rev=reviewing();
+  $$('.nav [data-j]').forEach(b=>{const n=+b.dataset.j;b.className=rev?(right(t,n,s.ans[n])?'ok':'no'):filled(s.ans[n])?'has':'';});
+  t.passages.forEach((p,i)=>{const a=p.groups[0].from,z=p.groups[p.groups.length-1].to,e=$('#pc'+i);
+    if(e)e.textContent=(rev?nums(t).filter(n=>n>=a&&n<=z&&right(t,n,s.ans[n])).length:count(t,s,a,z))+'/'+(z-a+1);});
+}
+function setSide(x){side=x;const a=$('.app');a.dataset.side=x;$$('.swap [data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===x));}
+function jump(n){
+  const {pi}=G[cur.id][n];
+  if(pi!==passage){passage=pi;return page(n);}
+  setSide('ask');
+  if(reviewing()&&onlyBad&&right(cur,n,st(cur.id).ans[n])){onlyBad=false;return page(n);}
+  const f=$(`#ask [data-n="${n}"]`), box=(reviewing()&&$(`[data-fb="${n}"]`)&&!$('#q'+n)?$(`[data-fb="${n}"]`):$('#q'+n)||f);
+  scrollIn($('#ask'),box,40);
+  if(f&&!reviewing()) f.focus({preventScroll:true});
+}
+function scrollIn(pane,el,pad){if(el)pane.scrollTop+=el.getBoundingClientRect().top-pane.getBoundingClientRect().top-pad;}
+function see(n){
+  lastSee=n; $$('.hl').forEach(e=>e.classList.remove('hl'));
+  const els=cur.key[n].ev.map(e=>$(`#read [data-ev="${e[0]}${e[1]}"]`));
+  els.forEach(e=>e.classList.add('hl'));
+  setSide('read'); scrollIn($('#read'),els[0],110);
+  const b=$('#toq'); b.hidden=getComputedStyle($('.swap')).display==='none'; b.textContent='← Quay lại câu '+n;
+}
+
+/* ---- nộp bài ---- */
+function submit(){
+  const t=cur,s=st(t.id),left=nums(t).filter(n=>!filled(s.ans[n]));
+  ask(`<h2>Nộp bài?</h2><p>${left.length?`Em còn <b>${left.length} câu</b> chưa trả lời: ${left.slice(0,15).join(', ')}${left.length>15?'…':''}.`:'Em đã trả lời tất cả các câu.'}</p>`,
+    [['Nộp bài',()=>finish(false),'main'],['Làm tiếp',left.length?()=>jump(left[0]):null]]);
+}
+function call(data){
+  /* gửi dạng text/plain để trình duyệt chuyển thẳng sang Google, không phát sinh bước hỏi quyền (CORS preflight) */
+  const c=new AbortController(), stop=setTimeout(()=>c.abort(),45000);
+  return fetch(LINK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:c.signal})
+    .then(x=>x.json()).then(x=>{if(x&&x.retry)throw new Error('may chu ban');return x;}).finally(()=>clearTimeout(stop));
+}
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+let sending=false;
+dlg.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
+async function finish(auto){
+  if(sending) return;
+  const t=cur,s=st(t.id); stopClock(); save(); sending=true; closeDlg();
+  dlg.innerHTML='<h2>Đang gửi bài…</h2><p role="status">Em giữ nguyên trang này trong giây lát.</p>'; dlg.showModal();
+  const data={sid:s.sid,test:t.id,name:me.name,cls:me.cls,email:me.email,ans:s.ans,redo:!!s.redo,auto:!!auto,used:Math.round((Date.now()-s.begin)/1000)};
+  let res=null,msg='';
+  for(let i=0;i<5&&!res;i++){
+    try{
+      const x=await call(data);
+      if(x&&x.ok) res=x; else {msg=x&&x.error||'';break;}
+    }catch(e){ if(i<4) await wait(1500*(i+1)+Math.random()*2000); }
+  }
+  sending=false; closeDlg();
+  if(!res) return ask(`<h2>Chưa gửi được bài</h2><p>${esc(msg||'Có thể mạng đang yếu. Bài của em vẫn còn trên trang này.')}</p><p>Em bấm "Gửi lại" và đừng đóng trang cho đến khi thấy điểm.</p>`,
+    [['Gửi lại',()=>finish(auto),'main'],...(auto?[]:[['Quay lại bài',()=>startClock()]])]);
+  t.key=res.key; S['key'+t.id]=res.key;
+  s.score=res.score; s.status='done'; delete s.end;
+  if(s.redo){s.redone=true;}else{s.first=s.score;s.redone=false;}
+  delete s.redo; delete s.lock; save(); result(t,auto);
+}
+function redo(){
+  const t=cur,s=st(t.id); s.lock=nums(t).filter(n=>right(t,n,s.ans[n]));
+  const bad=nums(t).filter(n=>!s.lock.includes(n)); bad.forEach(n=>delete s.ans[n]);
+  s.status='doing'; s.redo=true; delete s.end; s.begin=Date.now(); s.sid=newId(); onlyBad=false; save(); passage=G[t.id][bad[0]].pi; page(bad[0]); startClock();
+}
+
+/* ---- trang kết quả ---- */
+function result(t,auto){
+  stopClock(); closeDlg(); cur=t; const s=st(t.id), ok=n=>right(t,n,s.ans[n]);
+  const bar=(l,ns)=>{const c=ns.filter(ok).length;return `<div class="bar"><span>${esc(l)}</span><span>${c}/${ns.length}</span><i style="--w:${c/ns.length*100}%"></i></div>`;};
+  const types={}; nums(t).forEach(n=>{const k=TYPE[G[t.id][n].g.type];(types[k]=types[k]||[]).push(n);});
+  const bad=nums(t).filter(n=>!ok(n)), empty=bad.filter(n=>!filled(s.ans[n])).length;
+  root.innerHTML=`<main class="res"><h1>Kết quả ${esc(t.name)}</h1>
+  ${auto?'<p class="warn">Đã hết giờ nên bài của em được nộp tự động.</p>':''}
+  <div class="big"><strong>${s.score}/${t.total}</strong><span>${bad.length?`${bad.length-empty} câu sai`+(empty?`, ${empty} câu chưa trả lời`:''):'Em làm đúng tất cả các câu!'}${s.redone?`<br>Lần đầu: ${s.first}/${t.total}`:''}</span></div>
+  <p class="note">Kết quả đã được ghi vào bảng điểm của giáo viên.</p>
+  <div class="acts"><button class="btn main" data-go="review">Xem lại từng câu</button>${bad.length?`<button class="btn" data-go="reviewbad">Chỉ xem câu sai</button><button class="btn" data-go="redo">Làm lại câu sai</button>`:''}<button class="btn" data-go="restart" data-id="${t.id}">Làm lại cả đề</button><button class="btn" data-go="home">Chọn đề khác</button></div>
+  <section class="panel"><h2>Từng câu</h2><p class="note" style="margin-bottom:10px">Bấm vào số câu để xem đáp án và giải thích.</p><div class="grid">${nums(t).map(n=>`<button class="${ok(n)?'ok':'no'}" data-r="${n}" aria-label="Câu ${n}: ${ok(n)?'đúng':'sai'}">${n} ${ok(n)?'✓':'✗'}</button>`).join('')}</div></section>
+  <section class="panel"><h2>Theo bài đọc</h2>${t.passages.map(p=>bar(p.title,nums(t).filter(n=>n>=p.groups[0].from&&n<=p.groups[p.groups.length-1].to))).join('')}</section>
+  <section class="panel"><h2>Theo dạng câu hỏi</h2>${Object.keys(types).map(k=>bar(k,types[k])).join('')}</section></main>`;
+  window.scrollTo(0,0);
+}
+
+/* ---- sự kiện ---- */
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset, t=d.id&&byId(d.id);
+  if(d.go==='home') home();
+  else if(d.go==='form') form();
+  else if(d.go==='begin') begin(t);
+  else if(d.go==='resume') start(t);
+  else if(d.go==='restart') restart(t);
+  else if(d.go==='result') result(t);
+  else if(d.go==='submit') submit();
+  else if(d.go==='review'||d.go==='reviewbad'){onlyBad=d.go==='reviewbad';side='ask';
+    const bad=nums(cur).filter(n=>!right(cur,n,st(cur.id).ans[n]));passage=onlyBad&&bad.length?G[cur.id][bad[0]].pi:0;page();}
+  else if(d.go==='onlybad'){onlyBad=!onlyBad;page();}
+  else if(d.go==='redo') redo();
+  else if(d.p){passage=+d.p;page();startClock();}
+  else if(d.side) setSide(d.side);
+  else if(d.j) jump(+d.j);
+  else if(d.r){onlyBad=false;side='ask';passage=G[cur.id][d.r].pi;page(+d.r);}
+  else if(d.see) see(+d.see);
+  else if(b.id==='toq') jump(lastSee);
+});
+function onAns(e){
+  const n=e.target.dataset&&e.target.dataset.n; if(!n||!cur||reviewing()) return;
+  const s=st(cur.id); if(s.lock&&s.lock.includes(+n)) return;
+  s.ans[n]=e.target.value; save(); paint();
+}
+root.addEventListener('input',onAns); root.addEventListener('change',onAns);
+const last=read(KEY+':me');
+if(last&&last.name&&last.cls&&last.email) login(last);
+form();
+})();
+</script>
+</body>
+</html>
